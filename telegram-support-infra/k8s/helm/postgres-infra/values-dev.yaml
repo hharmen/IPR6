@@ -1,0 +1,18 @@
+# Окружение dev: минимальные ресурсы и небольшой том.
+replicaCount: 1
+
+auth:
+  username: support_bot
+  password: dev-secret-password
+  database: support_bot
+
+persistence:
+  size: 1Gi
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi

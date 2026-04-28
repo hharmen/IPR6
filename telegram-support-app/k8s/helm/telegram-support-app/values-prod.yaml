@@ -1,0 +1,13 @@
+backend:
+  replicas: 2
+  resources:
+    requests: { cpu: 100m, memory: 128Mi }
+    limits:   { cpu: 500m, memory: 512Mi }
+frontend:
+  replicas: 2
+config:
+  logLevel: info
+# FQDN: приложение в telegram-prod, БД в telegram-demo (меж-namespace контракт)
+database:
+  url: "postgresql://support_bot:CHANGE_ME_IN_CI@postgres-0.postgres.telegram-demo.svc.cluster.local:5432/support_bot"
+# botToken задаётся через --set telegram.botToken=...

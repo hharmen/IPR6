@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# prod: приложение в telegram-prod, а БД — в telegram-demo.
+# Поэтому в database-url используется ПОЛНЫЙ FQDN (меж-namespace контракт).
+namespace: telegram-prod
+
+resources:
+  - ../../base
+
+secretGenerator:
+  - name: app-secret
+    literals:
+      - database-url=postgresql://support_bot:CHANGE_ME_IN_CI@postgres-0.postgres.telegram-demo.svc.cluster.local:5432/support_bot
+      - bot-token=REPLACE_WITH_REAL_TOKEN
+
+generatorOptions:
+  disableNameSuffixHash: true
+
+patches:
+  - path: patch-replicas.yaml

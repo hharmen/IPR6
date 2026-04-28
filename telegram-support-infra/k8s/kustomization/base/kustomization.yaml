@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# В base НЕТ namespace и НЕТ Secret с реальным паролем —
+# их задают overlays (dev/prod). Это и есть суть слоёв Kustomize.
+resources:
+  - service-headless.yaml
+  - statefulset.yaml
+
+commonLabels:
+  app.kubernetes.io/part-of: telegram-support-infra

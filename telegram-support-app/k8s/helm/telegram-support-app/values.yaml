@@ -1,0 +1,34 @@
+# Базовые значения. Переопределяются values-dev.yaml / values-prod.yaml.
+
+backend:
+  image:
+    # Публичный образ-заглушка (отвечает 200 на /health). Тянется с Docker Hub.
+    repository: traefik/whoami
+    tag: latest
+    pullPolicy: IfNotPresent
+  replicas: 1
+  port: 8080
+  resources:
+    requests: { cpu: 50m, memory: 64Mi }
+    limits:   { cpu: 250m, memory: 256Mi }
+
+frontend:
+  image:
+    repository: traefik/whoami
+    tag: latest
+    pullPolicy: IfNotPresent
+  replicas: 1
+  port: 80
+  resources:
+    requests: { cpu: 50m, memory: 64Mi }
+    limits:   { cpu: 250m, memory: 256Mi }
+
+config:
+  logLevel: info
+
+# Контракт с инфраструктурой. По умолчанию короткий хост (тот же namespace).
+database:
+  url: "postgresql://support_bot:dev-secret-password@postgres-0.postgres:5432/support_bot"
+
+telegram:
+  botToken: ""

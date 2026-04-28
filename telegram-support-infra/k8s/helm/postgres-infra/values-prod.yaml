@@ -1,0 +1,19 @@
+# Окружение prod: больше ресурсов и места под данные.
+# Пароль НЕ хранится в git: подставляется через --set auth.password=... из CI/Secret.
+replicaCount: 1
+
+auth:
+  username: support_bot
+  password: CHANGE_ME_IN_CI
+  database: support_bot
+
+persistence:
+  size: 5Gi
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: "1"
+    memory: 1Gi

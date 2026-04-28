@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: telegram-demo
+
+resources:
+  - ../../base
+
+# Secret генерируется из литералов. disableNameSuffixHash -> стабильное имя
+# postgres-credentials, на которое ссылается StatefulSet в base.
+secretGenerator:
+  - name: postgres-credentials
+    literals:
+      - username=support_bot
+      - password=dev-secret-password
+      - database=support_bot
+
+generatorOptions:
+  disableNameSuffixHash: true
+
+patches:
+  - path: patch-statefulset.yaml

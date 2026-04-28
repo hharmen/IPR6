@@ -1,0 +1,35 @@
+# Базовые значения. Переопределяются values-dev.yaml / values-prod.yaml.
+
+# Имя всех объектов и, что важно, headless-сервиса.
+# DNS-имя пода зависит от него: postgres-0.<name>.<namespace>.svc.cluster.local
+nameOverride: postgres
+
+replicaCount: 1
+
+image:
+  repository: postgres
+  tag: "16-alpine"
+  pullPolicy: IfNotPresent
+
+# Учётные данные БД. В проде задаются из CI/Secret, не из git.
+auth:
+  username: support_bot
+  password: change-me
+  database: support_bot
+
+service:
+  port: 5432
+
+persistence:
+  enabled: true
+  size: 1Gi
+  # Пустая строка -> используется StorageClass по умолчанию кластера.
+  storageClass: ""
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi

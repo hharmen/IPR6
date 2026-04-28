@@ -1,0 +1,9 @@
+backend:
+  replicas: 1
+frontend:
+  replicas: 1
+config:
+  logLevel: debug
+# короткий хост: приложение в том же namespace, что и БД
+database:
+  url: "postgresql://support_bot:dev-secret-password@postgres-0.postgres:5432/support_bot"

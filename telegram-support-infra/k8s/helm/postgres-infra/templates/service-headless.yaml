@@ -1,0 +1,16 @@
+# Headless Service (clusterIP: None) -> стабильный DNS per-pod:
+# postgres-0.{{ include "postgres-infra.name" . }}.<namespace>.svc.cluster.local
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "postgres-infra.name" . }}
+  labels:
+    {{- include "postgres-infra.labels" . | nindent 4 }}
+spec:
+  clusterIP: None
+  selector:
+    app: {{ include "postgres-infra.name" . }}
+  ports:
+    - name: postgres
+      port: {{ .Values.service.port }}
+      targetPort: 5432

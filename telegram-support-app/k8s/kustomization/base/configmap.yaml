@@ -1,0 +1,9 @@
+# Несекретная конфигурация приложения. Секреты (DATABASE_URL, BOT_TOKEN) — в overlays.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  LOG_LEVEL: "info"
+  # frontend ходит в backend по имени сервиса внутри namespace
+  BACKEND_URL: "http://backend:8080"
